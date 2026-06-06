@@ -1,0 +1,402 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    background: #0a0a0a;
+    color: #ffffff;
+    min-height: 100vh;
+    padding: 20px;
+}
+
+.container {
+    max-width: 1600px;
+    margin: 0 auto;
+}
+
+/* Header */
+.header {
+    background: linear-gradient(135deg, #1a1a1a 0%, #2d2d2d 100%);
+    border-radius: 20px;
+    padding: 30px;
+    margin-bottom: 30px;
+    box-shadow: 0 10px 40px rgba(0, 0, 0, 0.5);
+    border: 1px solid #333;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+}
+
+.header-top {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: nowrap;
+}
+
+.header h1 {
+    font-size: 2.5em;
+    background: linear-gradient(135deg, #00f2fe 0%, #4facfe 100%);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+    margin-bottom: 10px;
+    display: flex;
+    align-items: center;
+    gap: 15px;
+}
+
+.status-indicator {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    background: #1a1a1a;
+    padding: 8px 16px;
+    border-radius: 20px;
+    font-size: 0.9em;
+
+    border: 1px solid #333;
+}
+
+.status-dot {
+    width: 10px;
+    height: 10px;
+    border-radius: 50%;
+    animation: pulse 2s infinite;
+}
+
+.status-online {
+    background: #00ff88;
+}
+
+.status-offline {
+    background: #ff4444;
+}
+
+@keyframes pulse {
+
+    0%,
+    100% {
+        opacity: 1;
+    }
+
+    50% {
+        opacity: 0.5;
+    }
+}
+
+/* Stats Grid */
+.stats-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+    gap: 20px;
+    margin-bottom: 30px;
+}
+
+.stat-card {
+    background: linear-gradient(135deg, #1a1a1a 0%, #2d2d2d 100%);
+    border-radius: 20px;
+    padding: 25px;
+    box-shadow: 0 10px 40px rgba(0, 0, 0, 0.5);
+    border: 1px solid #333;
+    transition: all 0.3s ease;
+    position: relative;
+    overflow: hidden;
+}
+
+.stat-card::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    height: 3px;
+    background: linear-gradient(90deg, var(--accent-color), transparent);
+}
+
+.stat-card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 15px 50px rgba(0, 0, 0, 0.7);
+    border-color: var(--accent-color);
+}
+
+.stat-card.voltage {
+    --accent-color: #00f2fe;
+}
+
+.stat-card.current {
+    --accent-color: #feca57;
+}
+
+.stat-card.power {
+    --accent-color: #ff6b6b;
+}
+
+.stat-card.energy {
+    --accent-color: #a29bfe;
+}
+
+.stat-card.frequency {
+    --accent-color: #fd79a8;
+}
+
+.stat-card.pf {
+    --accent-color: #00d2d3;
+}
+
+.stat-icon {
+    font-size: 2.5em;
+    margin-bottom: 10px;
+    opacity: 0.8;
+}
+
+.stat-label {
+    color: #888;
+    font-size: 0.9em;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    margin-bottom: 5px;
+}
+
+.stat-value {
+    font-size: 2.5em;
+    font-weight: bold;
+    color: var(--accent-color);
+    text-shadow: 0 0 20px var(--accent-color);
+}
+
+.stat-unit {
+    font-size: 0.5em;
+    color: #888;
+    margin-left: 5px;
+}
+
+/* Charts */
+.charts-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(500px, 1fr));
+    gap: 20px;
+    margin-bottom: 30px;
+}
+
+.chart-card {
+    background: linear-gradient(135deg, #1a1a1a 0%, #2d2d2d 100%);
+    border-radius: 20px;
+    padding: 25px;
+    box-shadow: 0 10px 40px rgba(0, 0, 0, 0.5);
+    border: 1px solid #333;
+}
+
+.chart-title {
+    font-size: 1.3em;
+    margin-bottom: 20px;
+    color: #00f2fe;
+}
+
+/* Summary Stats */
+.summary-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+    gap: 20px;
+    margin-bottom: 30px;
+}
+
+.summary-card {
+    background: linear-gradient(135deg, #1a1a1a 0%, #2d2d2d 100%);
+    border-radius: 20px;
+    padding: 20px;
+    border: 1px solid #333;
+    text-align: center;
+}
+
+.summary-label {
+    color: #888;
+    font-size: 0.9em;
+    margin-bottom: 10px;
+}
+
+.summary-value {
+    font-size: 1.8em;
+    font-weight: bold;
+    color: #00f2fe;
+}
+
+/* Responsive */
+@media (max-width: 768px) {
+    .charts-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .header h1 {
+        font-size: 1.8em;
+    }
+
+    .stat-value {
+        font-size: 2em;
+    }
+}
+
+/* Loading Animation */
+.loading {
+    display: none;
+    text-align: center;
+    padding: 20px;
+    color: #888;
+}
+
+.loading.active {
+    display: block;
+}
+/* Tambahkan CSS ini ke file dashboard.css yang sudah ada */
+
+/* Logout Button */
+.logout-btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    padding: 8px 14px;
+    color: #00f2fe;
+    background: rgba(0, 242, 254, 0.08);
+    border: 1px solid rgba(0, 242, 254, 0.35);
+    border-radius: 10px;
+    text-decoration: none;
+    transition: all 0.25s ease;
+    box-shadow: 0 6px 20px rgba(0, 242, 254, 0.08);
+}
+
+.logout-btn:hover {
+    background: rgba(0, 242, 254, 0.16);
+    border-color: rgba(0, 242, 254, 0.6);
+    transform: translateY(-1px);
+    box-shadow: 0 10px 25px rgba(0, 242, 254, 0.12);
+}
+
+.logout-btn img {
+    width: 18px;
+    height: 18px;
+    filter: brightness(0) saturate(100%) invert(72%) sepia(72%) saturate(2975%) hue-rotate(166deg) brightness(102%) contrast(101%);
+}
+
+/* Header Icon Styling */
+.header-icon {
+    width: 32px;
+    height: 32px;
+    vertical-align: middle;
+    margin-right: 10px;
+    filter: drop-shadow(0 0 10px rgba(0, 242, 254, 0.5));
+}
+
+/* Stat Card Icon Styling */
+.stat-icon img {
+    width: 40px;
+    height: 40px;
+    filter: brightness(0) invert(1);
+    opacity: 0.9;
+}
+
+/* Color filters untuk setiap card */
+.stat-card.voltage .stat-icon img {
+    filter: brightness(0) saturate(100%) invert(72%) sepia(72%) saturate(2975%) hue-rotate(166deg) brightness(102%) contrast(101%);
+}
+
+.stat-card.current .stat-icon img {
+    filter: brightness(0) saturate(100%) invert(82%) sepia(39%) saturate(644%) hue-rotate(329deg) brightness(101%) contrast(101%);
+}
+
+.stat-card.power .stat-icon img {
+    filter: brightness(0) saturate(100%) invert(62%) sepia(55%) saturate(4582%) hue-rotate(327deg) brightness(100%) contrast(101%);
+}
+
+.stat-card.energy .stat-icon img {
+    filter: brightness(0) saturate(100%) invert(75%) sepia(17%) saturate(1553%) hue-rotate(201deg) brightness(101%) contrast(101%);
+}
+
+.stat-card.frequency .stat-icon img {
+    filter: brightness(0) saturate(100%) invert(64%) sepia(78%) saturate(2967%) hue-rotate(313deg) brightness(100%) contrast(98%);
+}
+
+.stat-card.pf .stat-icon img {
+    filter: brightness(0) saturate(100%) invert(67%) sepia(74%) saturate(1777%) hue-rotate(143deg) brightness(93%) contrast(101%);
+}
+
+/* Summary Icon Styling */
+.summary-icon {
+    width: 20px;
+    height: 20px;
+    vertical-align: middle;
+    margin-right: 8px;
+    filter: brightness(0) invert(1);
+}
+
+/* Summary icon colors */
+.summary-icon.readings {
+    /* cyan */
+    filter: brightness(0) saturate(100%) invert(72%) sepia(72%) saturate(2975%) hue-rotate(166deg) brightness(102%) contrast(101%);
+}
+.summary-icon.average {
+    /* purple */
+    filter: brightness(0) saturate(100%) invert(75%) sepia(17%) saturate(1553%) hue-rotate(201deg) brightness(101%) contrast(101%);
+}
+.summary-icon.peak {
+    /* red */
+    filter: brightness(0) saturate(100%) invert(62%) sepia(55%) saturate(4582%) hue-rotate(327deg) brightness(100%) contrast(101%);
+}
+.summary-icon.battery {
+    /* teal/green */
+    filter: brightness(0) saturate(100%) invert(67%) sepia(74%) saturate(1777%) hue-rotate(143deg) brightness(93%) contrast(101%);
+}
+
+/* Chart Icon Styling */
+.chart-icon {
+    width: 20px;
+    height: 20px;
+    vertical-align: middle;
+    margin-right: 8px;
+    filter: brightness(0) invert(1);
+}
+
+/* Chart icon colors */
+.chart-icon.chart-voltage {
+    /* cyan */
+    filter: brightness(0) saturate(100%) invert(72%) sepia(72%) saturate(2975%) hue-rotate(166deg) brightness(102%) contrast(101%);
+}
+.chart-icon.chart-power {
+    /* red */
+    filter: brightness(0) saturate(100%) invert(62%) sepia(55%) saturate(4582%) hue-rotate(327deg) brightness(100%) contrast(101%);
+}
+.chart-icon.chart-energy {
+    /* purple */
+    filter: brightness(0) saturate(100%) invert(75%) sepia(17%) saturate(1553%) hue-rotate(201deg) brightness(101%) contrast(101%);
+}
+.chart-icon.chart-frequency {
+    /* pink */
+    filter: brightness(0) saturate(100%) invert(64%) sepia(78%) saturate(2967%) hue-rotate(313deg) brightness(100%) contrast(98%);
+}
+
+/* Hover effects */
+.stat-card:hover .stat-icon img {
+    transform: scale(1.1);
+    transition: transform 0.3s ease;
+}
+
+/* Responsive adjustments */
+@media (max-width: 768px) {
+    .header-icon {
+        width: 24px;
+        height: 24px;
+    }
+    
+    .stat-icon img {
+        width: 32px;
+        height: 32px;
+    }
+    
+    .summary-icon,
+    .chart-icon {
+        width: 16px;
+        height: 16px;
+    }
+}
